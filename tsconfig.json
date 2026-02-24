@@ -1,0 +1,29 @@
+{
+  "compilerOptions": {
+    "target": "ES2020",
+    "module": "CommonJS",
+    "rootDir": ".",
+    "outDir": "dist",
+    "strict": true,
+    "esModuleInterop": true,
+    "resolveJsonModule": true,
+    "moduleResolution": "node",
+    "baseUrl": ".",
+    "paths": {
+      "@vulnguard/core/*": ["packages/core/src/*"],
+      "@vulnguard/ir/*": ["packages/ir/src/*"],
+      "@vulnguard/taint-engine/*": ["packages/taint-engine/src/*"],
+      "@vulnguard/reachability/*": ["packages/reachability/src/*"],
+      "@vulnguard/rule-engine/*": ["packages/rule-engine/src/*"],
+      "@vulnguard/ai-engine/*": ["packages/ai-engine/src/*"],
+
+      "@vulnguard/plugin-js": ["packages/plugin-js/src/index"],
+      "@vulnguard/plugin-js/*": ["packages/plugin-js/src/*"],
+      "@vulnguard/plugin-sdk/*": ["packages/plugin-sdk/src/*"],
+
+      "@vulnguard/shared/*": ["packages/shared/src/*"]
+    }
+  },
+  "include": ["packages/**/*"],
+  "exclude": ["node_modules", "dist"]
+}

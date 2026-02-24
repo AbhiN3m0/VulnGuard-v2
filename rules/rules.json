@@ -1,0 +1,55 @@
+{
+  "rules": [
+    {
+      "id": "VG-001",
+      "title": "SQL Injection",
+      "description": "User-controlled input is used in a SQL query.",
+      "owasp": "A03:2021 Injection",
+      "sinkType": "query",
+      "cvss": {
+        "AV": "N",
+        "AC": "L",
+        "PR": "N",
+        "UI": "N",
+        "S": "U",
+        "C": "H",
+        "I": "H",
+        "A": "H"
+      }
+    },
+    {
+      "id": "VG-002",
+      "title": "Command Injection",
+      "description": "User-controlled input passed to system command execution.",
+      "owasp": "A03:2021 Injection",
+      "sinkType": "exec",
+      "cvss": {
+        "AV": "N",
+        "AC": "L",
+        "PR": "N",
+        "UI": "N",
+        "S": "C",
+        "C": "H",
+        "I": "H",
+        "A": "H"
+      }
+    },
+    {
+      "id": "VG-003",
+      "title": "Cross-Site Scripting (XSS)",
+      "description": "User-controlled input passed into dynamic execution.",
+      "owasp": "A03:2021 Injection",
+      "sinkType": "eval",
+      "cvss": {
+        "AV": "N",
+        "AC": "L",
+        "PR": "N",
+        "UI": "R",
+        "S": "C",
+        "C": "H",
+        "I": "H",
+        "A": "N"
+      }
+    }
+  ]
+}
