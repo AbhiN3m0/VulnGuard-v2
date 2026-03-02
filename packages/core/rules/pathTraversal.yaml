@@ -1,0 +1,17 @@
+id: VG-009
+title: Path Traversal
+owasp: A01:2021 Broken Access Control
+severity: HIGH
+sinkCriticality: 4
+
+sinks:
+  - fs.readFile
+  - fs.readFileSync
+  - fs.writeFile
+  - fs.writeFileSync
+  - fs.createReadStream
+  - fs.createWriteStream
+
+sanitizers:
+  - path.normalize
+  - sanitizePath

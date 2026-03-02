@@ -3,7 +3,7 @@ import fs from "fs"
 import crypto from "crypto"
 
 import type { HttpMethod, Finding } from "@vulnguard/shared/types"
-import type { RouteDefinition } from "@vulnguard/core/route-extractor"
+import type { RouterGraph } from "@vulnguard/framework-express/routerGraphBuilder"
 
 import { getPayloadForRule } from "@vulnguard/core/payloads"
 import { generateAIAnalysis } from "@vulnguard/core/ai"
@@ -17,14 +17,16 @@ function debugLog(message: string) {
   }
 }
 
-// ------------------------------------------------------------
+// ============================================================
 // MAIN ENTRY
-// ------------------------------------------------------------
+// ============================================================
 
 export function runTaintAnalysis(
   filePath: string,
-  routes: RouteDefinition[] = []
+  routerGraph: RouterGraph,
+  baseUrl?: string
 ): Finding[] {
+
   const findings: Finding[] = []
 
   const code = fs.readFileSync(filePath, "utf-8")
@@ -37,9 +39,9 @@ export function runTaintAnalysis(
   const rules: Rule[] = getRules()
   const taintedVariables = new Set<string>()
 
-  // ------------------------------------------------------------
+  // ============================================================
   // USER INPUT DETECTION
-  // ------------------------------------------------------------
+  // ============================================================
 
   function isUserInput(node: any): boolean {
     if (!node) return false
@@ -66,9 +68,9 @@ export function runTaintAnalysis(
     return false
   }
 
-  // ------------------------------------------------------------
+  // ============================================================
   // TAINT PROPAGATION
-  // ------------------------------------------------------------
+  // ============================================================
 
   function isTainted(node: any): boolean {
     if (!node) return false
@@ -92,38 +94,40 @@ export function runTaintAnalysis(
     return false
   }
 
-  // ------------------------------------------------------------
-  // ROUTE MATCHING
-  // ------------------------------------------------------------
+  // ============================================================
+  // ROUTE MATCHING (USING ROUTER GRAPH)
+  // ============================================================
 
-  function getRouteForFinding(line: number): RouteDefinition | undefined {
-    if (routes.length === 0) return undefined
+  function getRouteForFinding(
+    filePath: string,
+    line: number
+  ) {
 
-    const sorted = [...routes].sort(
-      (a, b) => a.startLine - b.startLine
-    )
+    for (const router of routerGraph.allRouters) {
 
-    let matched: RouteDefinition | undefined
+      for (const route of router.routes) {
 
-    for (const route of sorted) {
-      if (route.startLine <= line) {
-        matched = route
+        const handler = route.handler
+
+        if (
+          route.filePath === filePath &&
+          handler?.loc?.start?.line !== undefined &&
+          handler.loc.start.line <= line
+        ) {
+          return route
+        }
       }
     }
 
-    return matched ?? routes[0]
+    return undefined
   }
 
-  // ------------------------------------------------------------
+  // ============================================================
   // AST WALK
-  // ------------------------------------------------------------
+  // ============================================================
 
   function traverse(node: any): void {
     if (!node || typeof node !== "object") return
-
-    // ----------------------------
-    // SOURCE TRACKING
-    // ----------------------------
 
     if (node.type === "VariableDeclarator") {
       const varName =
@@ -145,13 +149,9 @@ export function runTaintAnalysis(
       }
     }
 
-    // ----------------------------
-    // SINK DETECTION
-    // ----------------------------
-
     if (node.type === "CallExpression") {
-      let sinkName: string | null = null
 
+      let sinkName: string | null = null
       const callee = node.callee
 
       if (callee.type === "Identifier") {
@@ -166,6 +166,7 @@ export function runTaintAnalysis(
       }
 
       if (sinkName) {
+
         const rule = rules.find(
           (r) =>
             sinkName === r.sinkType ||
@@ -173,12 +174,12 @@ export function runTaintAnalysis(
         )
 
         if (rule) {
+
           const isAnyArgTainted = node.arguments.some((arg: any) =>
             isTainted(arg)
           )
 
           if (isAnyArgTainted) {
-            debugLog(`Sink matched: ${sinkName}`)
 
             const lineNumber = node.loc?.start.line ?? 0
             const payload = getPayloadForRule(rule.id)
@@ -201,18 +202,39 @@ export function runTaintAnalysis(
               fingerprint
             }
 
-            // --------------------------------------------------
-            // ROUTE-AWARE MANUAL VERIFICATION
-            // --------------------------------------------------
+            // ====================================================
+            // ROUTE-AWARE VERIFICATION
+            // ====================================================
 
-            const matchedRoute = getRouteForFinding(lineNumber)
+            const matchedRoute = getRouteForFinding(
+              filePath,
+              lineNumber
+            )
+
+            // 🔎 TEMP DEBUG BLOCK
+            console.log("ROUTE MATCH DEBUG:")
+            console.log("File:", filePath)
+            console.log("Line:", lineNumber)
+            console.log("Matched route:", matchedRoute)
+
+            debugLog(
+              `Matched route: ${
+                matchedRoute
+                  ? matchedRoute.fullPath || matchedRoute.path
+                  : "none"
+              }`
+            )
 
             let endpoint: string | undefined
             let method: HttpMethod | undefined
 
             if (matchedRoute) {
-              endpoint = matchedRoute.path
-              method = matchedRoute.method
+              endpoint =
+                matchedRoute.fullPath ||
+                matchedRoute.path
+
+              method =
+                matchedRoute.method.toUpperCase() as HttpMethod
             }
 
             finding.manualVerification = {
@@ -221,27 +243,19 @@ export function runTaintAnalysis(
                 "Send this request to validate the vulnerability.",
               endpoint,
               method,
-              testUrl: endpoint
-                ? `http://localhost:3000${endpoint}`
-                : undefined
+              testUrl:
+                endpoint && baseUrl
+                  ? `${baseUrl.replace(/\/$/, "")}${endpoint}`
+                  : undefined
             }
-
-            // --------------------------------------------------
-            // AI ANALYSIS
-            // --------------------------------------------------
 
             finding.aiAnalysis = generateAIAnalysis(finding)
 
             findings.push(finding)
-            debugLog(`Finding created: ${rule.id} @ ${lineNumber}`)
           }
         }
       }
     }
-
-    // ----------------------------
-    // RECURSIVE WALK
-    // ----------------------------
 
     for (const key of Object.keys(node)) {
       const child = (node as any)[key]
@@ -258,3 +272,5 @@ export function runTaintAnalysis(
 
   return findings
 }
+
+

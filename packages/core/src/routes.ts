@@ -51,3 +51,5 @@ export function extractRoutes(filePath: string): RouteInfo[] {
   traverse(ast)
   return routes
 }
+
+

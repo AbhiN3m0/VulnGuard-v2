@@ -1,222 +1,142 @@
 import { Finding } from "@vulnguard/shared/types"
-import { OutputFormat } from "./types"
+import { calculateProjectRisk } from "./riskCalculator"
 
-export function outputResults(
+export async function generateOutput(
   findings: Finding[],
-  format: OutputFormat
+  format: string
 ) {
-  if (format === "json") {
-    console.log(JSON.stringify(buildJSONOutput(findings), null, 2))
+
+  if (format !== "text") {
+    console.log("Only text format implemented in this version.")
     return
   }
 
-  if (format === "sarif") {
-    outputSARIF(findings)
-    return
-  }
+  const grouped = groupBySeverity(findings)
 
-  // Default → text
-  outputText(findings)
-}
+  console.log("=========== VULNGUARD REPORT ===========\n")
 
-//
-// ================= TEXT OUTPUT =================
-//
+  for (const severity of Object.keys(grouped)) {
 
-function outputText(findings: Finding[]) {
-  if (findings.length === 0) {
-    console.log("✅ No vulnerabilities found.")
-    return
-  }
+    const list = grouped[severity]
 
-  let critical = 0
-  let high = 0
-  let medium = 0
-  let low = 0
+    if (!list || list.length === 0) continue
 
-  console.log("\n================ VULNGUARD RESULTS ================\n")
+    console.log(`=== ${severity} (${list.length}) ===\n`)
 
-  for (const finding of findings) {
-    console.log(`[${finding.severity}] ${finding.ruleId}`)
-    console.log(`File: ${finding.file}`)
-    console.log(`Line: ${finding.line}`)
-    console.log(`Title: ${finding.title}`)
-    console.log(`Description: ${finding.description}`)
-    console.log(`OWASP: ${finding.owasp}`)
-    console.log(`CVSS: ${finding.cvssScore} (${finding.cvssVector})`)
-    console.log("--------------------------------------------------")
+    for (const finding of list) {
 
-    if (finding.manualVerification) {
-  console.log("Manual Verification:")
+      console.log(`[${finding.ruleId}] ${finding.title}`)
+      console.log(`  File: ${finding.file}:${finding.line}`)
+      console.log(`  Base CVSS: ${finding.cvssScore ?? "N/A"}`)
 
-  if (finding.manualVerification.method) {
-    console.log(`  Method: ${finding.manualVerification.method}`)
-  }
+      if (finding.cvssVector)
+        console.log(`  CVSS Vector: ${finding.cvssVector}`)
 
-  if (finding.manualVerification.endpoint) {
-    console.log(`  Endpoint: ${finding.manualVerification.endpoint}`)
-  }
+      if (finding.confidence)
+        console.log(`  Confidence: ${finding.confidence}`)
 
-  if (finding.manualVerification.testUrl) {
-    console.log(`  Test URL: ${finding.manualVerification.testUrl}`)
-  }
+      if (finding.aiAnalysis?.exploitabilityScore !== undefined)
+        console.log(
+          `  Exploitability: ${finding.aiAnalysis.exploitabilityScore}`
+        )
 
-  console.log(`  Payload: ${finding.manualVerification.payload}`)
-  console.log(`  Hint: ${finding.manualVerification.testHint}`)
-  console.log("--------------------------------------------------")
-}
+      // ------------------------------------------------------------
+      // Manual Verification Section
+      // ------------------------------------------------------------
 
-    switch (finding.severity.toUpperCase()) {
-      case "CRITICAL":
-        critical++
-        break
-      case "HIGH":
-        high++
-        break
-      case "MEDIUM":
-        medium++
-        break
-      case "LOW":
-        low++
-        break
-    }
-  }
+      if (finding.manualVerification) {
 
-  const total = findings.length
+        const mv = finding.manualVerification
 
-  console.log("\n================ SUMMARY ===========================")
-  console.log(`Total Vulnerabilities : ${total}`)
-  console.log(`Critical              : ${critical}`)
-  console.log(`High                  : ${high}`)
-  console.log(`Medium                : ${medium}`)
-  console.log(`Low                   : ${low}`)
-  console.log("====================================================\n")
-}
+        console.log("  --- Manual Verification ---")
 
-//
-// ================= JSON OUTPUT =================
-//
+        if (mv.method)
+          console.log(`  Method: ${mv.method}`)
 
-function buildJSONOutput(findings: Finding[]) {
-  const summary = buildSeveritySummary(findings)
-  const owaspSummary = buildOWASPSummary(findings)
+        if (mv.endpoint)
+          console.log(`  Endpoint: ${mv.endpoint}`)
 
-  return {
-    summary,
-    owaspSummary,
-    findings
-  }
-}
+        if (mv.testUrl)
+          console.log(`  Test URL: ${mv.testUrl}`)
 
-function buildSeveritySummary(findings: Finding[]) {
-  let critical = 0
-  let high = 0
-  let medium = 0
-  let low = 0
+        if (mv.payload)
+          console.log(`  Payload: ${mv.payload}`)
 
-  for (const f of findings) {
-    switch (f.severity.toUpperCase()) {
-      case "CRITICAL":
-        critical++
-        break
-      case "HIGH":
-        high++
-        break
-      case "MEDIUM":
-        medium++
-        break
-      case "LOW":
-        low++
-        break
-    }
-  }
-
-  return {
-    total: findings.length,
-    critical,
-    high,
-    medium,
-    low
-  }
-}
-
-function buildOWASPSummary(findings: Finding[]) {
-  const summary: Record<string, number> = {}
-
-  for (const f of findings) {
-    summary[f.owasp] = (summary[f.owasp] || 0) + 1
-  }
-
-  return summary
-}
-
-//
-// ================= SARIF OUTPUT =================
-//
-
-function outputSARIF(findings: Finding[]) {
-  const uniqueRules = new Map()
-
-  for (const f of findings) {
-    if (!uniqueRules.has(f.ruleId)) {
-      uniqueRules.set(f.ruleId, {
-        id: f.ruleId,
-        name: f.title,
-        shortDescription: { text: f.title },
-        fullDescription: { text: f.description },
-        properties: {
-          severity: f.severity,
-          owasp: f.owasp,
-          cvssScore: f.cvssScore,
-          cvssVector: f.cvssVector
-        }
-      })
-    }
-  }
-
-  const sarif = {
-    version: "2.1.0",
-    $schema:
-      "https://schemastore.azurewebsites.net/schemas/json/sarif-2.1.0.json",
-    runs: [
-      {
-        tool: {
-          driver: {
-            name: "VulnGuard",
-            informationUri: "https://vulnguard.io",
-            rules: Array.from(uniqueRules.values())
-          }
-        },
-        results: findings.map(f => ({
-          ruleId: f.ruleId,
-          level: mapSeverityToSARIF(f.severity),
-          message: { text: f.description },
-          locations: [
-            {
-              physicalLocation: {
-                artifactLocation: { uri: f.file },
-                region: { startLine: f.line }
-              }
-            }
-          ]
-        }))
+        if (mv.testHint)
+          console.log(`  Hint: ${mv.testHint}`)
       }
-    ]
+
+      // ------------------------------------------------------------
+      // External Verification Section
+      // ------------------------------------------------------------
+
+      if (finding.externalVerification?.tested) {
+
+        const ev = finding.externalVerification
+
+        console.log("  --- External Verification ---")
+
+        console.log(`  Tested: YES`)
+        console.log(`  Status: ${ev.status ?? "N/A"}`)
+
+        if (ev.responseTimeMs !== undefined)
+          console.log(`  Response Time: ${ev.responseTimeMs} ms`)
+
+        console.log(`  Reachable: ${ev.reachable ?? false}`)
+        console.log(`  Auth Required: ${ev.authRequired ?? false}`)
+        console.log(`  Verified: ${ev.verified ?? false}`)
+
+        if (ev.error)
+          console.log(`  Error: ${ev.error}`)
+      }
+
+      console.log("")
+    }
   }
 
-  console.log(JSON.stringify(sarif, null, 2))
+  printSummary(findings)
 }
 
-function mapSeverityToSARIF(severity: string) {
-  switch (severity.toUpperCase()) {
-    case "CRITICAL":
-    case "HIGH":
-      return "error"
-    case "MEDIUM":
-      return "warning"
-    case "LOW":
-      return "note"
-    default:
-      return "warning"
+// ------------------------------------------------------------
+// Helpers
+// ------------------------------------------------------------
+
+function groupBySeverity(findings: Finding[]) {
+
+  const groups: Record<string, Finding[]> = {
+    CRITICAL: [],
+    HIGH: [],
+    MEDIUM: [],
+    LOW: [],
+    INFO: []
   }
+
+  findings.forEach(f => {
+    groups[f.severity]?.push(f)
+  })
+
+  return groups
+}
+
+function printSummary(findings: Finding[]) {
+
+  const risk = calculateProjectRisk(findings)
+
+  console.log("============= FINAL SUMMARY ===========\n")
+
+  console.log(`Total Vulnerabilities : ${risk.totalFindings}`)
+  console.log(`Critical              : ${risk.breakdown.CRITICAL}`)
+  console.log(`High                  : ${risk.breakdown.HIGH}`)
+  console.log(`Medium                : ${risk.breakdown.MEDIUM}`)
+  console.log(`Low                   : ${risk.breakdown.LOW}`)
+  console.log(`Info                  : ${risk.breakdown.INFO}`)
+
+  console.log("\n----------------------------------------")
+
+  console.log(`Risk Score            : ${risk.score}/100`)
+  console.log(`Risk Grade            : ${risk.grade}`)
+  console.log(`Average CVSS          : ${risk.averageCvss}`)
+  console.log(`Highest CVSS          : ${risk.maxCvss}`)
+
+  console.log("\n========================================")
 }

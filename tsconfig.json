@@ -9,20 +9,27 @@
     "resolveJsonModule": true,
     "moduleResolution": "node",
     "baseUrl": ".",
-    "paths": {
-      "@vulnguard/core/*": ["packages/core/src/*"],
-      "@vulnguard/ir/*": ["packages/ir/src/*"],
-      "@vulnguard/taint-engine/*": ["packages/taint-engine/src/*"],
-      "@vulnguard/reachability/*": ["packages/reachability/src/*"],
-      "@vulnguard/rule-engine/*": ["packages/rule-engine/src/*"],
-      "@vulnguard/ai-engine/*": ["packages/ai-engine/src/*"],
+    
+"paths": {
+  "@vulnguard/core/*": ["packages/core/src/*"],
+  "@vulnguard/ir/*": ["packages/ir/src/*"],
+  "@vulnguard/taint-engine/*": ["packages/taint-engine/src/*"],
+  "@vulnguard/reachability/*": ["packages/reachability/src/*"],
+  "@vulnguard/rule-engine/*": ["packages/rule-engine/src/*"],
+  "@vulnguard/ai-engine/*": ["packages/ai-engine/src/*"],
 
-      "@vulnguard/plugin-js": ["packages/plugin-js/src/index"],
-      "@vulnguard/plugin-js/*": ["packages/plugin-js/src/*"],
-      "@vulnguard/plugin-sdk/*": ["packages/plugin-sdk/src/*"],
+  "@vulnguard/plugin-js": ["packages/plugin-js/src/index"],
+  "@vulnguard/plugin-js/*": ["packages/plugin-js/src/*"],
+  "@vulnguard/plugin-sdk/*": ["packages/plugin-sdk/src/*"],
 
-      "@vulnguard/shared/*": ["packages/shared/src/*"]
-    }
+  "@vulnguard/shared/*": ["packages/shared/src/*"],
+
+  "@vulnguard/framework-express/*": ["packages/framework-express/*"],
+  "@vulnguard/framework-express": ["packages/framework-express/index"],
+
+  "@vulnguard/auth-engine/*": ["packages/auth-engine/*"],
+  "@vulnguard/auth-engine": ["packages/auth-engine/index"]
+}
   },
   "include": ["packages/**/*"],
   "exclude": ["node_modules", "dist"]

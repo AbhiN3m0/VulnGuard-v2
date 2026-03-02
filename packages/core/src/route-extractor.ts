@@ -11,6 +11,7 @@ export interface RouteDefinition {
   method: HttpMethod
   path: string
   startLine: number
+  filePath: string
 }
 
 const SUPPORTED_METHODS: HttpMethod[] = [
@@ -26,12 +27,14 @@ const SUPPORTED_METHODS: HttpMethod[] = [
 // ------------------------------------------------------------
 
 export function extractRoutes(filePath: string): RouteDefinition[] {
+
   const routes: RouteDefinition[] = []
 
   const code = fs.readFileSync(filePath, "utf-8")
 
   const ast = parse(code, {
     loc: true,
+    range: true,
     sourceType: "module",
     ecmaVersion: "latest"
   })
@@ -79,7 +82,8 @@ export function extractRoutes(filePath: string): RouteDefinition[] {
               file: filePath,
               method: methodName,
               path,
-              startLine: node.loc.start.line
+              startLine: node.loc.start.line,
+              filePath: filePath   // ✅ FIXED
             })
           }
         }
@@ -112,7 +116,8 @@ export function extractRoutes(filePath: string): RouteDefinition[] {
               file: filePath,
               method: methodName,
               path: basePath,
-              startLine: node.loc.start.line
+              startLine: node.loc.start.line,
+              filePath: filePath   // ✅ FIXED
             })
           }
         }

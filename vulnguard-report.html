@@ -1,0 +1,627 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>VulnGuard Security Report</title>
+
+<style>
+body {
+  font-family: Inter, Arial;
+  background:#0f172a;
+  color:#e2e8f0;
+  padding:40px;
+}
+
+h1 { color:#38bdf8; }
+
+.summary {
+  background:#1e293b;
+  padding:25px;
+  border-radius:12px;
+  margin-bottom:40px;
+}
+
+.card {
+  background:#1e293b;
+  padding:20px;
+  border-radius:12px;
+  margin-bottom:20px;
+}
+
+.CRITICAL { border-left:6px solid #dc2626; }
+.HIGH { border-left:6px solid #ea580c; }
+.MEDIUM { border-left:6px solid #d97706; }
+.LOW { border-left:6px solid #2563eb; }
+.INFO { border-left:6px solid #64748b; }
+
+.badge {
+  font-size:12px;
+  font-weight:700;
+  padding:4px 10px;
+  border-radius:999px;
+  color:white;
+}
+
+.CRITICAL-badge { background:#dc2626; }
+.HIGH-badge { background:#ea580c; }
+.MEDIUM-badge { background:#d97706; }
+.LOW-badge { background:#2563eb; }
+.INFO-badge { background:#64748b; }
+
+.cvss-high { color:#ef4444; font-weight:700; }
+.cvss-medium { color:#f97316; font-weight:700; }
+.cvss-low { color:#22c55e; font-weight:700; }
+
+/* PRINT OPTIMIZATION */
+
+@media print {
+
+  body {
+    background:white;
+    color:black;
+    padding:20px;
+  }
+
+  h1 { color:black; }
+
+  .summary {
+    background:white;
+    border:1px solid #ddd;
+  }
+
+  .card {
+    background:white;
+    border:1px solid #ddd;
+    page-break-inside: avoid;
+  }
+
+  .severity-section {
+    page-break-before: always;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<h1>VulnGuard Security Report</h1>
+
+<div class="summary">
+<h2>Executive Summary</h2>
+<p><strong>Risk Score:</strong> 62/100</p>
+<p><strong>Risk Grade:</strong> C</p>
+<p><strong>Total Findings:</strong> 38</p>
+
+<h3>Severity Breakdown</h3>
+<ul>
+<li>CRITICAL: 3</li>
+<li>HIGH: 33</li>
+<li>MEDIUM: 2</li>
+<li>LOW: 0</li>
+<li>INFO: 0</li>
+</ul>
+
+<p><strong>Average CVSS:</strong> 8.2</p>
+<p><strong>Highest CVSS:</strong> 9.8</p>
+</div>
+
+
+<div class="severity-section">
+<h2>CRITICAL (3)</h2>
+
+
+<div class="card CRITICAL">
+<span class="badge CRITICAL-badge">CRITICAL</span>
+<h3>Dangerous eval usage</h3>
+
+<p><strong>File:</strong> /Users/abhinavs/juice-shop/routes/userProfile.ts:62</p>
+<p><strong>Base CVSS:</strong> <span class="cvss-high">9.8</span></p>
+<p><strong>CVSS Vector:</strong> CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H</p>
+<p><strong>Effective Risk:</strong> 9.8</p>
+<p><strong>Confidence:</strong> N/A</p>
+<p><strong>Exploitability:</strong> 98</p>
+<p>User-controlled data passed into eval().</p>
+</div>
+
+<div class="card CRITICAL">
+<span class="badge CRITICAL-badge">CRITICAL</span>
+<h3>SQL Injection</h3>
+
+<p><strong>File:</strong> /Users/abhinavs/juice-shop/routes/login.ts:34</p>
+<p><strong>Base CVSS:</strong> <span class="cvss-high">9.8</span></p>
+<p><strong>CVSS Vector:</strong> CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H</p>
+<p><strong>Effective Risk:</strong> 9.7</p>
+<p><strong>Confidence:</strong> N/A</p>
+<p><strong>Exploitability:</strong> 95</p>
+<p>User-controlled input is used in a SQL query.</p>
+</div>
+
+<div class="card CRITICAL">
+<span class="badge CRITICAL-badge">CRITICAL</span>
+<h3>SQL Injection</h3>
+
+<p><strong>File:</strong> /Users/abhinavs/juice-shop/routes/search.ts:23</p>
+<p><strong>Base CVSS:</strong> <span class="cvss-high">9.8</span></p>
+<p><strong>CVSS Vector:</strong> CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H</p>
+<p><strong>Effective Risk:</strong> 9.7</p>
+<p><strong>Confidence:</strong> N/A</p>
+<p><strong>Exploitability:</strong> 95</p>
+<p>User-controlled input is used in a SQL query.</p>
+</div>
+
+
+</div>
+
+<div class="severity-section">
+<h2>HIGH (33)</h2>
+
+
+<div class="card HIGH">
+<span class="badge HIGH-badge">HIGH</span>
+<h3>Path Traversal (User-Controlled File Path)</h3>
+
+<p><strong>File:</strong> /Users/abhinavs/juice-shop/routes/profileImageFileUpload.ts:43</p>
+<p><strong>Base CVSS:</strong> <span class="cvss-medium">8.6</span></p>
+<p><strong>CVSS Vector:</strong> CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:L/A:N</p>
+<p><strong>Effective Risk:</strong> 6</p>
+<p><strong>Confidence:</strong> MEDIUM</p>
+<p><strong>Exploitability:</strong> N/A</p>
+<p>User-controlled input flows into filesystem operation without validation.</p>
+</div>
+
+<div class="card HIGH">
+<span class="badge HIGH-badge">HIGH</span>
+<h3>Path Traversal (User-Controlled File Path)</h3>
+
+<p><strong>File:</strong> /Users/abhinavs/juice-shop/routes/profileImageUrlUpload.ts:29</p>
+<p><strong>Base CVSS:</strong> <span class="cvss-medium">8.6</span></p>
+<p><strong>CVSS Vector:</strong> CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:L/A:N</p>
+<p><strong>Effective Risk:</strong> 6</p>
+<p><strong>Confidence:</strong> MEDIUM</p>
+<p><strong>Exploitability:</strong> N/A</p>
+<p>User-controlled input flows into filesystem operation without validation.</p>
+</div>
+
+<div class="card HIGH">
+<span class="badge HIGH-badge">HIGH</span>
+<h3>Path Traversal (User-Controlled File Path)</h3>
+
+<p><strong>File:</strong> /Users/abhinavs/juice-shop/routes/vulnCodeFixes.ts:81</p>
+<p><strong>Base CVSS:</strong> <span class="cvss-medium">8.6</span></p>
+<p><strong>CVSS Vector:</strong> CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:L/A:N</p>
+<p><strong>Effective Risk:</strong> 6</p>
+<p><strong>Confidence:</strong> MEDIUM</p>
+<p><strong>Exploitability:</strong> N/A</p>
+<p>User-controlled input flows into filesystem operation without validation.</p>
+</div>
+
+<div class="card HIGH">
+<span class="badge HIGH-badge">HIGH</span>
+<h3>Path Traversal (User-Controlled File Path)</h3>
+
+<p><strong>File:</strong> /Users/abhinavs/juice-shop/routes/vulnCodeSnippet.ts:90</p>
+<p><strong>Base CVSS:</strong> <span class="cvss-medium">8.6</span></p>
+<p><strong>CVSS Vector:</strong> CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:L/A:N</p>
+<p><strong>Effective Risk:</strong> 6</p>
+<p><strong>Confidence:</strong> MEDIUM</p>
+<p><strong>Exploitability:</strong> N/A</p>
+<p>User-controlled input flows into filesystem operation without validation.</p>
+</div>
+
+<div class="card HIGH">
+<span class="badge HIGH-badge">HIGH</span>
+<h3>Hardcoded Password Comparison</h3>
+
+<p><strong>File:</strong> /Users/abhinavs/juice-shop/routes/changePassword.ts:19</p>
+<p><strong>Base CVSS:</strong> <span class="cvss-medium">7.5</span></p>
+<p><strong>CVSS Vector:</strong> CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:L/A:N</p>
+<p><strong>Effective Risk:</strong> 5.3</p>
+<p><strong>Confidence:</strong> N/A</p>
+<p><strong>Exploitability:</strong> N/A</p>
+<p>A hardcoded password value is being compared directly in code. This can lead to credential exposure and authentication bypass.</p>
+</div>
+
+<div class="card HIGH">
+<span class="badge HIGH-badge">HIGH</span>
+<h3>Hardcoded Password Comparison</h3>
+
+<p><strong>File:</strong> /Users/abhinavs/juice-shop/routes/login.ts:60</p>
+<p><strong>Base CVSS:</strong> <span class="cvss-medium">7.5</span></p>
+<p><strong>CVSS Vector:</strong> CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:L/A:N</p>
+<p><strong>Effective Risk:</strong> 5.3</p>
+<p><strong>Confidence:</strong> N/A</p>
+<p><strong>Exploitability:</strong> N/A</p>
+<p>A hardcoded password value is being compared directly in code. This can lead to credential exposure and authentication bypass.</p>
+</div>
+
+<div class="card HIGH">
+<span class="badge HIGH-badge">HIGH</span>
+<h3>Hardcoded Password Comparison</h3>
+
+<p><strong>File:</strong> /Users/abhinavs/juice-shop/routes/resetPassword.ts:24</p>
+<p><strong>Base CVSS:</strong> <span class="cvss-medium">7.5</span></p>
+<p><strong>CVSS Vector:</strong> CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:L/A:N</p>
+<p><strong>Effective Risk:</strong> 5.3</p>
+<p><strong>Confidence:</strong> N/A</p>
+<p><strong>Exploitability:</strong> N/A</p>
+<p>A hardcoded password value is being compared directly in code. This can lead to credential exposure and authentication bypass.</p>
+</div>
+
+<div class="card HIGH">
+<span class="badge HIGH-badge">HIGH</span>
+<h3>SSRF (User-Controlled URL)</h3>
+
+<p><strong>File:</strong> /Users/abhinavs/juice-shop/routes/currentUser.ts:16</p>
+<p><strong>Base CVSS:</strong> <span class="cvss-medium">8.2</span></p>
+<p><strong>CVSS Vector:</strong> CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:L/A:N</p>
+<p><strong>Effective Risk:</strong> 5.7</p>
+<p><strong>Confidence:</strong> N/A</p>
+<p><strong>Exploitability:</strong> N/A</p>
+<p>User input flows into outbound HTTP request.</p>
+</div>
+
+<div class="card HIGH">
+<span class="badge HIGH-badge">HIGH</span>
+<h3>SSRF (User-Controlled URL)</h3>
+
+<p><strong>File:</strong> /Users/abhinavs/juice-shop/routes/dataErasure.ts:19</p>
+<p><strong>Base CVSS:</strong> <span class="cvss-medium">8.2</span></p>
+<p><strong>CVSS Vector:</strong> CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:L/A:N</p>
+<p><strong>Effective Risk:</strong> 5.7</p>
+<p><strong>Confidence:</strong> N/A</p>
+<p><strong>Exploitability:</strong> N/A</p>
+<p>User input flows into outbound HTTP request.</p>
+</div>
+
+<div class="card HIGH">
+<span class="badge HIGH-badge">HIGH</span>
+<h3>SSRF (User-Controlled URL)</h3>
+
+<p><strong>File:</strong> /Users/abhinavs/juice-shop/routes/dataErasure.ts:55</p>
+<p><strong>Base CVSS:</strong> <span class="cvss-medium">8.2</span></p>
+<p><strong>CVSS Vector:</strong> CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:L/A:N</p>
+<p><strong>Effective Risk:</strong> 5.7</p>
+<p><strong>Confidence:</strong> N/A</p>
+<p><strong>Exploitability:</strong> N/A</p>
+<p>User input flows into outbound HTTP request.</p>
+</div>
+
+<div class="card HIGH">
+<span class="badge HIGH-badge">HIGH</span>
+<h3>SSRF (User-Controlled URL)</h3>
+
+<p><strong>File:</strong> /Users/abhinavs/juice-shop/routes/profileImageFileUpload.ts:35</p>
+<p><strong>Base CVSS:</strong> <span class="cvss-medium">8.2</span></p>
+<p><strong>CVSS Vector:</strong> CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:L/A:N</p>
+<p><strong>Effective Risk:</strong> 5.7</p>
+<p><strong>Confidence:</strong> N/A</p>
+<p><strong>Exploitability:</strong> N/A</p>
+<p>User input flows into outbound HTTP request.</p>
+</div>
+
+<div class="card HIGH">
+<span class="badge HIGH-badge">HIGH</span>
+<h3>SSRF (User-Controlled URL)</h3>
+
+<p><strong>File:</strong> /Users/abhinavs/juice-shop/routes/profileImageUrlUpload.ts:21</p>
+<p><strong>Base CVSS:</strong> <span class="cvss-medium">8.2</span></p>
+<p><strong>CVSS Vector:</strong> CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:L/A:N</p>
+<p><strong>Effective Risk:</strong> 5.7</p>
+<p><strong>Confidence:</strong> N/A</p>
+<p><strong>Exploitability:</strong> N/A</p>
+<p>User input flows into outbound HTTP request.</p>
+</div>
+
+<div class="card HIGH">
+<span class="badge HIGH-badge">HIGH</span>
+<h3>SSRF (User-Controlled URL)</h3>
+
+<p><strong>File:</strong> /Users/abhinavs/juice-shop/routes/profileImageUrlUpload.ts:24</p>
+<p><strong>Base CVSS:</strong> <span class="cvss-medium">8.2</span></p>
+<p><strong>CVSS Vector:</strong> CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:L/A:N</p>
+<p><strong>Effective Risk:</strong> 5.7</p>
+<p><strong>Confidence:</strong> N/A</p>
+<p><strong>Exploitability:</strong> N/A</p>
+<p>User input flows into outbound HTTP request.</p>
+</div>
+
+<div class="card HIGH">
+<span class="badge HIGH-badge">HIGH</span>
+<h3>SSRF (User-Controlled URL)</h3>
+
+<p><strong>File:</strong> /Users/abhinavs/juice-shop/routes/updateUserProfile.ts:16</p>
+<p><strong>Base CVSS:</strong> <span class="cvss-medium">8.2</span></p>
+<p><strong>CVSS Vector:</strong> CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:L/A:N</p>
+<p><strong>Effective Risk:</strong> 5.7</p>
+<p><strong>Confidence:</strong> N/A</p>
+<p><strong>Exploitability:</strong> N/A</p>
+<p>User input flows into outbound HTTP request.</p>
+</div>
+
+<div class="card HIGH">
+<span class="badge HIGH-badge">HIGH</span>
+<h3>SSRF (User-Controlled URL)</h3>
+
+<p><strong>File:</strong> /Users/abhinavs/juice-shop/routes/userProfile.ts:35</p>
+<p><strong>Base CVSS:</strong> <span class="cvss-medium">8.2</span></p>
+<p><strong>CVSS Vector:</strong> CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:L/A:N</p>
+<p><strong>Effective Risk:</strong> 5.7</p>
+<p><strong>Confidence:</strong> N/A</p>
+<p><strong>Exploitability:</strong> N/A</p>
+<p>User input flows into outbound HTTP request.</p>
+</div>
+
+<div class="card HIGH">
+<span class="badge HIGH-badge">HIGH</span>
+<h3>Route Missing Authentication Middleware</h3>
+
+<p><strong>File:</strong> /Users/abhinavs/juice-shop/server.ts:304</p>
+<p><strong>Base CVSS:</strong> <span class="cvss-medium">8.2</span></p>
+<p><strong>CVSS Vector:</strong> CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:N</p>
+<p><strong>Effective Risk:</strong> 5.7</p>
+<p><strong>Confidence:</strong> MEDIUM</p>
+<p><strong>Exploitability:</strong> N/A</p>
+<p>HTTP route defined without authentication or authorization middleware.</p>
+</div>
+
+<div class="card HIGH">
+<span class="badge HIGH-badge">HIGH</span>
+<h3>Route Missing Authentication Middleware</h3>
+
+<p><strong>File:</strong> /Users/abhinavs/juice-shop/server.ts:305</p>
+<p><strong>Base CVSS:</strong> <span class="cvss-medium">8.2</span></p>
+<p><strong>CVSS Vector:</strong> CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:N</p>
+<p><strong>Effective Risk:</strong> 5.7</p>
+<p><strong>Confidence:</strong> MEDIUM</p>
+<p><strong>Exploitability:</strong> N/A</p>
+<p>HTTP route defined without authentication or authorization middleware.</p>
+</div>
+
+<div class="card HIGH">
+<span class="badge HIGH-badge">HIGH</span>
+<h3>Route Missing Authentication Middleware</h3>
+
+<p><strong>File:</strong> /Users/abhinavs/juice-shop/server.ts:356</p>
+<p><strong>Base CVSS:</strong> <span class="cvss-medium">8.2</span></p>
+<p><strong>CVSS Vector:</strong> CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:N</p>
+<p><strong>Effective Risk:</strong> 5.7</p>
+<p><strong>Confidence:</strong> MEDIUM</p>
+<p><strong>Exploitability:</strong> N/A</p>
+<p>HTTP route defined without authentication or authorization middleware.</p>
+</div>
+
+<div class="card HIGH">
+<span class="badge HIGH-badge">HIGH</span>
+<h3>Route Missing Authentication Middleware</h3>
+
+<p><strong>File:</strong> /Users/abhinavs/juice-shop/server.ts:574</p>
+<p><strong>Base CVSS:</strong> <span class="cvss-medium">8.2</span></p>
+<p><strong>CVSS Vector:</strong> CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:N</p>
+<p><strong>Effective Risk:</strong> 5.7</p>
+<p><strong>Confidence:</strong> MEDIUM</p>
+<p><strong>Exploitability:</strong> N/A</p>
+<p>HTTP route defined without authentication or authorization middleware.</p>
+</div>
+
+<div class="card HIGH">
+<span class="badge HIGH-badge">HIGH</span>
+<h3>Route Missing Authentication Middleware</h3>
+
+<p><strong>File:</strong> /Users/abhinavs/juice-shop/server.ts:575</p>
+<p><strong>Base CVSS:</strong> <span class="cvss-medium">8.2</span></p>
+<p><strong>CVSS Vector:</strong> CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:N</p>
+<p><strong>Effective Risk:</strong> 5.7</p>
+<p><strong>Confidence:</strong> MEDIUM</p>
+<p><strong>Exploitability:</strong> N/A</p>
+<p>HTTP route defined without authentication or authorization middleware.</p>
+</div>
+
+<div class="card HIGH">
+<span class="badge HIGH-badge">HIGH</span>
+<h3>Route Missing Authentication Middleware</h3>
+
+<p><strong>File:</strong> /Users/abhinavs/juice-shop/server.ts:576</p>
+<p><strong>Base CVSS:</strong> <span class="cvss-medium">8.2</span></p>
+<p><strong>CVSS Vector:</strong> CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:N</p>
+<p><strong>Effective Risk:</strong> 5.7</p>
+<p><strong>Confidence:</strong> MEDIUM</p>
+<p><strong>Exploitability:</strong> N/A</p>
+<p>HTTP route defined without authentication or authorization middleware.</p>
+</div>
+
+<div class="card HIGH">
+<span class="badge HIGH-badge">HIGH</span>
+<h3>Route Missing Authentication Middleware</h3>
+
+<p><strong>File:</strong> /Users/abhinavs/juice-shop/server.ts:577</p>
+<p><strong>Base CVSS:</strong> <span class="cvss-medium">8.2</span></p>
+<p><strong>CVSS Vector:</strong> CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:N</p>
+<p><strong>Effective Risk:</strong> 5.7</p>
+<p><strong>Confidence:</strong> MEDIUM</p>
+<p><strong>Exploitability:</strong> N/A</p>
+<p>HTTP route defined without authentication or authorization middleware.</p>
+</div>
+
+<div class="card HIGH">
+<span class="badge HIGH-badge">HIGH</span>
+<h3>Route Missing Authentication Middleware</h3>
+
+<p><strong>File:</strong> /Users/abhinavs/juice-shop/server.ts:578</p>
+<p><strong>Base CVSS:</strong> <span class="cvss-medium">8.2</span></p>
+<p><strong>CVSS Vector:</strong> CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:N</p>
+<p><strong>Effective Risk:</strong> 5.7</p>
+<p><strong>Confidence:</strong> MEDIUM</p>
+<p><strong>Exploitability:</strong> N/A</p>
+<p>HTTP route defined without authentication or authorization middleware.</p>
+</div>
+
+<div class="card HIGH">
+<span class="badge HIGH-badge">HIGH</span>
+<h3>Route Missing Authentication Middleware</h3>
+
+<p><strong>File:</strong> /Users/abhinavs/juice-shop/server.ts:579</p>
+<p><strong>Base CVSS:</strong> <span class="cvss-medium">8.2</span></p>
+<p><strong>CVSS Vector:</strong> CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:N</p>
+<p><strong>Effective Risk:</strong> 5.7</p>
+<p><strong>Confidence:</strong> MEDIUM</p>
+<p><strong>Exploitability:</strong> N/A</p>
+<p>HTTP route defined without authentication or authorization middleware.</p>
+</div>
+
+<div class="card HIGH">
+<span class="badge HIGH-badge">HIGH</span>
+<h3>Route Missing Authentication Middleware</h3>
+
+<p><strong>File:</strong> /Users/abhinavs/juice-shop/server.ts:584</p>
+<p><strong>Base CVSS:</strong> <span class="cvss-medium">8.2</span></p>
+<p><strong>CVSS Vector:</strong> CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:N</p>
+<p><strong>Effective Risk:</strong> 5.7</p>
+<p><strong>Confidence:</strong> MEDIUM</p>
+<p><strong>Exploitability:</strong> N/A</p>
+<p>HTTP route defined without authentication or authorization middleware.</p>
+</div>
+
+<div class="card HIGH">
+<span class="badge HIGH-badge">HIGH</span>
+<h3>Route Missing Authentication Middleware</h3>
+
+<p><strong>File:</strong> /Users/abhinavs/juice-shop/server.ts:585</p>
+<p><strong>Base CVSS:</strong> <span class="cvss-medium">8.2</span></p>
+<p><strong>CVSS Vector:</strong> CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:N</p>
+<p><strong>Effective Risk:</strong> 5.7</p>
+<p><strong>Confidence:</strong> MEDIUM</p>
+<p><strong>Exploitability:</strong> N/A</p>
+<p>HTTP route defined without authentication or authorization middleware.</p>
+</div>
+
+<div class="card HIGH">
+<span class="badge HIGH-badge">HIGH</span>
+<h3>Route Missing Authentication Middleware</h3>
+
+<p><strong>File:</strong> /Users/abhinavs/juice-shop/server.ts:595</p>
+<p><strong>Base CVSS:</strong> <span class="cvss-medium">8.2</span></p>
+<p><strong>CVSS Vector:</strong> CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:N</p>
+<p><strong>Effective Risk:</strong> 5.7</p>
+<p><strong>Confidence:</strong> MEDIUM</p>
+<p><strong>Exploitability:</strong> N/A</p>
+<p>HTTP route defined without authentication or authorization middleware.</p>
+</div>
+
+<div class="card HIGH">
+<span class="badge HIGH-badge">HIGH</span>
+<h3>Route Missing Authentication Middleware</h3>
+
+<p><strong>File:</strong> /Users/abhinavs/juice-shop/server.ts:598</p>
+<p><strong>Base CVSS:</strong> <span class="cvss-medium">8.2</span></p>
+<p><strong>CVSS Vector:</strong> CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:N</p>
+<p><strong>Effective Risk:</strong> 5.7</p>
+<p><strong>Confidence:</strong> MEDIUM</p>
+<p><strong>Exploitability:</strong> N/A</p>
+<p>HTTP route defined without authentication or authorization middleware.</p>
+</div>
+
+<div class="card HIGH">
+<span class="badge HIGH-badge">HIGH</span>
+<h3>Route Missing Authentication Middleware</h3>
+
+<p><strong>File:</strong> /Users/abhinavs/juice-shop/server.ts:601</p>
+<p><strong>Base CVSS:</strong> <span class="cvss-medium">8.2</span></p>
+<p><strong>CVSS Vector:</strong> CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:N</p>
+<p><strong>Effective Risk:</strong> 5.7</p>
+<p><strong>Confidence:</strong> MEDIUM</p>
+<p><strong>Exploitability:</strong> N/A</p>
+<p>HTTP route defined without authentication or authorization middleware.</p>
+</div>
+
+<div class="card HIGH">
+<span class="badge HIGH-badge">HIGH</span>
+<h3>Route Missing Authentication Middleware</h3>
+
+<p><strong>File:</strong> /Users/abhinavs/juice-shop/server.ts:602</p>
+<p><strong>Base CVSS:</strong> <span class="cvss-medium">8.2</span></p>
+<p><strong>CVSS Vector:</strong> CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:N</p>
+<p><strong>Effective Risk:</strong> 5.7</p>
+<p><strong>Confidence:</strong> MEDIUM</p>
+<p><strong>Exploitability:</strong> N/A</p>
+<p>HTTP route defined without authentication or authorization middleware.</p>
+</div>
+
+<div class="card HIGH">
+<span class="badge HIGH-badge">HIGH</span>
+<h3>Route Missing Authentication Middleware</h3>
+
+<p><strong>File:</strong> /Users/abhinavs/juice-shop/server.ts:603</p>
+<p><strong>Base CVSS:</strong> <span class="cvss-medium">8.2</span></p>
+<p><strong>CVSS Vector:</strong> CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:N</p>
+<p><strong>Effective Risk:</strong> 5.7</p>
+<p><strong>Confidence:</strong> MEDIUM</p>
+<p><strong>Exploitability:</strong> N/A</p>
+<p>HTTP route defined without authentication or authorization middleware.</p>
+</div>
+
+<div class="card HIGH">
+<span class="badge HIGH-badge">HIGH</span>
+<h3>Route Missing Authentication Middleware</h3>
+
+<p><strong>File:</strong> /Users/abhinavs/juice-shop/server.ts:625</p>
+<p><strong>Base CVSS:</strong> <span class="cvss-medium">8.2</span></p>
+<p><strong>CVSS Vector:</strong> CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:N</p>
+<p><strong>Effective Risk:</strong> 5.7</p>
+<p><strong>Confidence:</strong> MEDIUM</p>
+<p><strong>Exploitability:</strong> N/A</p>
+<p>HTTP route defined without authentication or authorization middleware.</p>
+</div>
+
+<div class="card HIGH">
+<span class="badge HIGH-badge">HIGH</span>
+<h3>Route Missing Authentication Middleware</h3>
+
+<p><strong>File:</strong> /Users/abhinavs/juice-shop/server.ts:643</p>
+<p><strong>Base CVSS:</strong> <span class="cvss-medium">8.2</span></p>
+<p><strong>CVSS Vector:</strong> CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:N</p>
+<p><strong>Effective Risk:</strong> 5.7</p>
+<p><strong>Confidence:</strong> MEDIUM</p>
+<p><strong>Exploitability:</strong> N/A</p>
+<p>HTTP route defined without authentication or authorization middleware.</p>
+</div>
+
+
+</div>
+
+<div class="severity-section">
+<h2>MEDIUM (2)</h2>
+
+
+<div class="card MEDIUM">
+<span class="badge MEDIUM-badge">MEDIUM</span>
+<h3>Cross-Site Scripting (XSS)</h3>
+
+<p><strong>File:</strong> /Users/abhinavs/juice-shop/routes/dataExport.ts:102</p>
+<p><strong>Base CVSS:</strong> <span class="cvss-low">6</span></p>
+<p><strong>CVSS Vector:</strong> CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:N</p>
+<p><strong>Effective Risk:</strong> 6.7</p>
+<p><strong>Confidence:</strong> N/A</p>
+<p><strong>Exploitability:</strong> 85</p>
+<p>User input rendered directly in HTTP response.</p>
+</div>
+
+<div class="card MEDIUM">
+<span class="badge MEDIUM-badge">MEDIUM</span>
+<h3>Cross-Site Scripting (XSS)</h3>
+
+<p><strong>File:</strong> /Users/abhinavs/juice-shop/routes/userProfile.ts:97</p>
+<p><strong>Base CVSS:</strong> <span class="cvss-low">6</span></p>
+<p><strong>CVSS Vector:</strong> CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:N</p>
+<p><strong>Effective Risk:</strong> 6.7</p>
+<p><strong>Confidence:</strong> N/A</p>
+<p><strong>Exploitability:</strong> 85</p>
+<p>User input rendered directly in HTTP response.</p>
+</div>
+
+
+</div>
+
+
+</body>
+</html>

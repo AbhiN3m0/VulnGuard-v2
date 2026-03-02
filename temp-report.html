@@ -1,0 +1,215 @@
+
+  <html>
+  <head>
+    <title>VulnGuard Report</title>
+    <style>
+      body { font-family: Arial; padding: 20px; }
+      table { border-collapse: collapse; width: 100%; }
+      th, td { border: 1px solid #ddd; padding: 8px; }
+      th { background-color: #333; color: white; }
+      .CRITICAL { color: red; font-weight: bold; }
+      .HIGH { color: darkorange; }
+      .MEDIUM { color: goldenrod; }
+    </style>
+  </head>
+  <body>
+    <h1>VulnGuard Security Report</h1>
+    <p>Total Findings: 20</p>
+    <table>
+      <thead>
+        <tr>
+          <th>Rule</th>
+          <th>Severity</th>
+          <th>Confidence</th>
+          <th>File</th>
+          <th>Line</th>
+          <th>Title</th>
+        </tr>
+      </thead>
+      <tbody>
+        
+    <tr>
+      <td>VG-004</td>
+      <td>MEDIUM</td>
+      <td>N/A</td>
+      <td>/Users/abhinavs/juice-shop/routes/dataExport.ts</td>
+      <td>102</td>
+      <td>Cross-Site Scripting (XSS)</td>
+    </tr>
+  
+    <tr>
+      <td>VG-001</td>
+      <td>CRITICAL</td>
+      <td>N/A</td>
+      <td>/Users/abhinavs/juice-shop/routes/login.ts</td>
+      <td>34</td>
+      <td>SQL Injection</td>
+    </tr>
+  
+    <tr>
+      <td>VG-001</td>
+      <td>CRITICAL</td>
+      <td>N/A</td>
+      <td>/Users/abhinavs/juice-shop/routes/search.ts</td>
+      <td>23</td>
+      <td>SQL Injection</td>
+    </tr>
+  
+    <tr>
+      <td>VG-003</td>
+      <td>CRITICAL</td>
+      <td>N/A</td>
+      <td>/Users/abhinavs/juice-shop/routes/userProfile.ts</td>
+      <td>62</td>
+      <td>Dangerous eval usage</td>
+    </tr>
+  
+    <tr>
+      <td>VG-004</td>
+      <td>MEDIUM</td>
+      <td>N/A</td>
+      <td>/Users/abhinavs/juice-shop/routes/userProfile.ts</td>
+      <td>97</td>
+      <td>Cross-Site Scripting (XSS)</td>
+    </tr>
+  
+    <tr>
+      <td>VG-007</td>
+      <td>HIGH</td>
+      <td>N/A</td>
+      <td>/Users/abhinavs/juice-shop/routes/changePassword.ts</td>
+      <td>19</td>
+      <td>Hardcoded Password Comparison</td>
+    </tr>
+  
+    <tr>
+      <td>VG-007</td>
+      <td>HIGH</td>
+      <td>N/A</td>
+      <td>/Users/abhinavs/juice-shop/routes/login.ts</td>
+      <td>60</td>
+      <td>Hardcoded Password Comparison</td>
+    </tr>
+  
+    <tr>
+      <td>VG-007</td>
+      <td>HIGH</td>
+      <td>N/A</td>
+      <td>/Users/abhinavs/juice-shop/routes/resetPassword.ts</td>
+      <td>24</td>
+      <td>Hardcoded Password Comparison</td>
+    </tr>
+  
+    <tr>
+      <td>VG-009</td>
+      <td>HIGH</td>
+      <td>MEDIUM</td>
+      <td>/Users/abhinavs/juice-shop/routes/profileImageFileUpload.ts</td>
+      <td>43</td>
+      <td>Path Traversal (User-Controlled File Path)</td>
+    </tr>
+  
+    <tr>
+      <td>VG-009</td>
+      <td>HIGH</td>
+      <td>MEDIUM</td>
+      <td>/Users/abhinavs/juice-shop/routes/profileImageUrlUpload.ts</td>
+      <td>29</td>
+      <td>Path Traversal (User-Controlled File Path)</td>
+    </tr>
+  
+    <tr>
+      <td>VG-009</td>
+      <td>HIGH</td>
+      <td>MEDIUM</td>
+      <td>/Users/abhinavs/juice-shop/routes/vulnCodeFixes.ts</td>
+      <td>81</td>
+      <td>Path Traversal (User-Controlled File Path)</td>
+    </tr>
+  
+    <tr>
+      <td>VG-009</td>
+      <td>HIGH</td>
+      <td>MEDIUM</td>
+      <td>/Users/abhinavs/juice-shop/routes/vulnCodeSnippet.ts</td>
+      <td>90</td>
+      <td>Path Traversal (User-Controlled File Path)</td>
+    </tr>
+  
+    <tr>
+      <td>VG-010</td>
+      <td>HIGH</td>
+      <td>N/A</td>
+      <td>/Users/abhinavs/juice-shop/routes/currentUser.ts</td>
+      <td>16</td>
+      <td>SSRF (User-Controlled URL)</td>
+    </tr>
+  
+    <tr>
+      <td>VG-010</td>
+      <td>HIGH</td>
+      <td>N/A</td>
+      <td>/Users/abhinavs/juice-shop/routes/dataErasure.ts</td>
+      <td>19</td>
+      <td>SSRF (User-Controlled URL)</td>
+    </tr>
+  
+    <tr>
+      <td>VG-010</td>
+      <td>HIGH</td>
+      <td>N/A</td>
+      <td>/Users/abhinavs/juice-shop/routes/dataErasure.ts</td>
+      <td>55</td>
+      <td>SSRF (User-Controlled URL)</td>
+    </tr>
+  
+    <tr>
+      <td>VG-010</td>
+      <td>HIGH</td>
+      <td>N/A</td>
+      <td>/Users/abhinavs/juice-shop/routes/profileImageFileUpload.ts</td>
+      <td>35</td>
+      <td>SSRF (User-Controlled URL)</td>
+    </tr>
+  
+    <tr>
+      <td>VG-010</td>
+      <td>HIGH</td>
+      <td>N/A</td>
+      <td>/Users/abhinavs/juice-shop/routes/profileImageUrlUpload.ts</td>
+      <td>21</td>
+      <td>SSRF (User-Controlled URL)</td>
+    </tr>
+  
+    <tr>
+      <td>VG-010</td>
+      <td>HIGH</td>
+      <td>N/A</td>
+      <td>/Users/abhinavs/juice-shop/routes/profileImageUrlUpload.ts</td>
+      <td>24</td>
+      <td>SSRF (User-Controlled URL)</td>
+    </tr>
+  
+    <tr>
+      <td>VG-010</td>
+      <td>HIGH</td>
+      <td>N/A</td>
+      <td>/Users/abhinavs/juice-shop/routes/updateUserProfile.ts</td>
+      <td>16</td>
+      <td>SSRF (User-Controlled URL)</td>
+    </tr>
+  
+    <tr>
+      <td>VG-010</td>
+      <td>HIGH</td>
+      <td>N/A</td>
+      <td>/Users/abhinavs/juice-shop/routes/userProfile.ts</td>
+      <td>35</td>
+      <td>SSRF (User-Controlled URL)</td>
+    </tr>
+  
+      </tbody>
+    </table>
+  </body>
+  </html>
+  

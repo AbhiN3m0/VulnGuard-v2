@@ -1,80 +1,135 @@
-import { parse } from "@typescript-eslint/typescript-estree"
 import fs from "fs"
 import path from "path"
+import { parse } from "@typescript-eslint/typescript-estree"
+import { extractRoutes } from "./route-extractor"
+import { extractMounts } from "./mount-extractor"
 
 export interface RouteMap {
   [filePath: string]: {
-    method: "GET" | "POST" | "PUT" | "DELETE"
+    method: string
     path: string
+    startLine: number
   }[]
 }
 
-export function buildRouteMap(projectRoot: string): RouteMap {
+// ------------------------------------------------------------
+// Utility
+// ------------------------------------------------------------
+
+function joinPaths(base: string, child: string): string {
+  return `/${[base, child]
+    .map(p => p.replace(/^\/|\/$/g, ""))
+    .filter(Boolean)
+    .join("/")}`
+}
+
+// ------------------------------------------------------------
+// Build Global Route Map
+// ------------------------------------------------------------
+
+export function buildRouteMap(
+  projectRoot: string,
+  allFiles: string[]
+): RouteMap {
+
   const routeMap: RouteMap = {}
 
-  const appFile = path.join(projectRoot, "app.ts")
+  // ------------------------------------------------------------
+  // 1️⃣ Deterministic entry detection
+  // ------------------------------------------------------------
 
-  if (!fs.existsSync(appFile)) return routeMap
+  const entryFile =
+    allFiles.find(f => f.endsWith("server.ts")) ||
+    allFiles.find(f => f.endsWith("app.ts")) ||
+    allFiles.find(f => f.endsWith("index.ts"))
 
-  const code = fs.readFileSync(appFile, "utf-8")
+  console.log("ENTRY FILE DETECTED:", entryFile)
 
-  const ast = parse(code, { loc: true, sourceType: "module" })
+  if (!entryFile) return routeMap
 
-  function traverse(node: any) {
-    if (!node || typeof node !== "object") return
+  // ------------------------------------------------------------
+  // 2️⃣ Parse entry file
+  // ------------------------------------------------------------
 
+  const code = fs.readFileSync(entryFile, "utf-8")
+
+  const ast = parse(code, {
+    loc: true,
+    sourceType: "module",
+    ecmaVersion: "latest"
+  })
+
+  // ------------------------------------------------------------
+  // 3️⃣ Extract mounts (app.use('/base', router))
+  // ------------------------------------------------------------
+
+  const mounts = extractMounts(entryFile)
+  console.log("MOUNTS FOUND:", mounts)
+
+  // ------------------------------------------------------------
+  // 4️⃣ Build import map (router variable → file path)
+  // ------------------------------------------------------------
+
+  const importMap: Record<string, string> = {}
+
+  ast.body.forEach(node => {
     if (
-      node.type === "CallExpression" &&
-      node.callee?.type === "MemberExpression" &&
-      node.callee.object?.name === "app" &&
-      node.callee.property?.name === "use"
+      node.type === "ImportDeclaration" &&
+      typeof node.source.value === "string"
     ) {
-      const [pathArg, handlerArg] = node.arguments
+      const sourcePath = node.source.value
 
-      if (
-        pathArg?.type === "Literal" &&
-        typeof pathArg.value === "string"
-      ) {
-        if (
-          handlerArg?.type === "CallExpression" &&
-          handlerArg.callee?.type === "CallExpression"
-        ) {
-          // require('./routes/login')
-          const requireArg =
-            handlerArg.callee.arguments?.[0]
+      node.specifiers.forEach(spec => {
+        if (spec.type === "ImportDefaultSpecifier") {
+          const localName = spec.local.name
 
-          if (
-            requireArg?.type === "Literal" &&
-            typeof requireArg.value === "string"
-          ) {
-            const routeFile = path.join(
-              projectRoot,
-              requireArg.value + ".ts"
-            )
+          const resolvedPath = path.resolve(
+            path.dirname(entryFile),
+            sourcePath.endsWith(".ts")
+              ? sourcePath
+              : sourcePath + ".ts"
+          )
 
-            routeMap[routeFile] = [
-              {
-                method: "GET", // Juice Shop mostly GET/POST
-                path: pathArg.value
-              }
-            ]
-          }
+          importMap[localName] = resolvedPath
         }
-      }
+      })
     }
+  })
 
-    for (const key of Object.keys(node)) {
-      const child = node[key]
+  // ------------------------------------------------------------
+  // 5️⃣ Process mounted routers
+  // ------------------------------------------------------------
 
-      if (Array.isArray(child)) {
-        child.forEach(traverse)
-      } else {
-        traverse(child)
+  mounts.forEach(mount => {
+    const routerFile = importMap[mount.routerVar]
+
+    if (!routerFile || !fs.existsSync(routerFile)) return
+
+    const childRoutes = extractRoutes(routerFile)
+
+    childRoutes.forEach(route => {
+      const fullPath = joinPaths(mount.basePath, route.path)
+
+      if (!routeMap[routerFile]) {
+        routeMap[routerFile] = []
       }
-    }
+
+routeMap[routerFile].push({
+  ...route,
+  path: fullPath
+})
+    })
+  })
+
+  // ------------------------------------------------------------
+  // 6️⃣ ALWAYS include direct routes from entry file
+  // ------------------------------------------------------------
+
+  const entryDirectRoutes = extractRoutes(entryFile)
+
+  if (entryDirectRoutes.length > 0) {
+    routeMap[entryFile] = [...entryDirectRoutes]
   }
-
-  traverse(ast)
 
   return routeMap
 }

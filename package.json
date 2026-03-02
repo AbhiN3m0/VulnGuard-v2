@@ -22,6 +22,7 @@
   "license": "ISC",
   "devDependencies": {
     "@types/babel__traverse": "^7.28.0",
+    "@types/js-yaml": "^4.0.9",
     "@types/node": "^25.3.0",
     "ts-node": "^10.9.2",
     "tsconfig-paths": "^4.2.0",
@@ -32,6 +33,10 @@
     "@babel/traverse": "^7.29.0",
     "@babel/types": "^7.29.0",
     "@typescript-eslint/typescript-estree": "^8.56.1",
+    "axios": "^1.13.5",
+    "js-yaml": "^4.1.1",
+    "module-alias": "^2.3.4",
+    "puppeteer": "^24.37.5",
     "uuid": "^13.0.0"
   }
 }

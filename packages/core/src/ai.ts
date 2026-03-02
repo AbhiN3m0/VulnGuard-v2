@@ -1,53 +1,75 @@
 import { Finding, AIAnalysis } from "@vulnguard/shared/types"
 
-export function generateAIAnalysis(finding: Finding): AIAnalysis {
+export function generateAIAnalysis(
+  finding: Finding
+): AIAnalysis {
+
   switch (finding.ruleId) {
-    case "VG-001":
+
+    case "VG-001": // SQL Injection
       return {
+        summary:
+          "Potential SQL Injection vulnerability detected.",
+        exploitabilityScore: 95,
         reasoning:
-          "User-controlled input flows into a SQL query without sanitization or parameterization. This may allow attackers to manipulate database queries.",
-        exploitability: "HIGH",
-        confidence: 90
+          "User-controlled input flows directly into a SQL query without parameterization or sanitization. This allows attackers to manipulate query structure.",
+        remediationAdvice:
+          "Use parameterized queries or ORM query builders. Never concatenate user input into SQL statements."
       }
 
-    case "VG-003":
+    case "VG-003": // Dangerous eval
       return {
+        summary:
+          "User input passed into eval() leading to code execution risk.",
+        exploitabilityScore: 98,
         reasoning:
-          "User input is passed directly into eval(), which can lead to arbitrary code execution.",
-        exploitability: "HIGH",
-        confidence: 95
+          "eval() executes arbitrary JavaScript. If user input reaches this sink, it enables remote code execution.",
+        remediationAdvice:
+          "Remove eval() usage. Replace with safe parsing or controlled logic."
       }
 
-    case "VG-004":
+    case "VG-004": // XSS
       return {
+        summary:
+          "Reflected Cross-Site Scripting risk.",
+        exploitabilityScore: 85,
         reasoning:
-          "User-controlled input is rendered in the HTTP response without escaping, enabling potential script injection.",
-        exploitability: "HIGH",
-        confidence: 85
+          "User-controlled data is rendered in HTTP response without proper output encoding.",
+        remediationAdvice:
+          "Escape output using proper templating or encoding libraries."
       }
 
-    case "VG-005":
+    case "VG-009": // Path Traversal
       return {
+        summary:
+          "User-controlled file path reaches filesystem operation.",
+        exploitabilityScore: 88,
         reasoning:
-          "User input is used to construct outbound HTTP requests. This may enable SSRF attacks.",
-        exploitability: "MEDIUM",
-        confidence: 80
+          "Unvalidated user input is used as a filesystem path. Attackers may traverse directories to access sensitive files.",
+        remediationAdvice:
+          "Validate file paths using allow-lists and path normalization. Reject '../' patterns."
       }
 
-    case "VG-006":
+    case "VG-010": // SSRF
       return {
+        summary:
+          "User input used in outbound HTTP request.",
+        exploitabilityScore: 82,
         reasoning:
-          "User input is used as a filesystem path without validation, which may allow path traversal.",
-        exploitability: "MEDIUM",
-        confidence: 85
+          "User-controlled URL flows into HTTP request function. This may allow internal network scanning or metadata access.",
+        remediationAdvice:
+          "Validate URLs against allow-lists and block internal/private IP ranges."
       }
 
     default:
       return {
+        summary:
+          "Tainted data flow detected.",
+        exploitabilityScore: 60,
         reasoning:
-          "Detected tainted data flow from user input to a sensitive sink.",
-        exploitability: "MEDIUM",
-        confidence: 60
+          "User input appears to reach a sensitive sink.",
+        remediationAdvice:
+          "Validate and sanitize all user-controlled inputs."
       }
   }
 }
